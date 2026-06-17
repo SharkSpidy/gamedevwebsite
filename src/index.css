@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — PixelForge Studios
+   ============================================================ */
+@theme {
+  --color-void: #0a0a0f;       /* primary background, deep CRT black */
+  --color-void-soft: #14141c;  /* slightly raised panel black */
+  --color-crt: #39ff14;        /* CRT phosphor green — primary signal */
+  --color-purple: #2d1b4e;     /* deep purple, panels & shadows */
+  --color-purple-bright: #b026ff; /* neon purple accent */
+  --color-magenta: #ff2079;    /* arcade alert / CTA accent */
+  --color-amber: #ffb000;      /* secondary highlight, "coin" amber */
+  --color-paper: #e9e9e9;      /* off-white body text on dark */
+
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+}
+
+/* ============================================================
+   BASE RESET — strict pixelated, sharp-edge rules
+   ============================================================ */
+* {
+  border-radius: 0 !important;
+  box-sizing: border-box;
+}
+
+img,
+svg,
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+html,
+body {
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 20px;
+  margin: 0;
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--color-magenta);
+  color: var(--color-void);
+}
+
+/* Chunky retro scrollbar */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void-soft);
+  border-left: 2px solid var(--color-crt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-crt);
+  border: 2px solid var(--color-void);
+}
+
+/* Visible keyboard focus, no soft glow — hard offset ring */
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   SIGNATURE ELEMENT — CRT scanline + flicker atmosphere
+   Applied via <ScanlineOverlay /> as a fixed full-viewport layer
+   ============================================================ */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0) 3px
+  );
+}
+
+.crt-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.86; }
+  94% { opacity: 1; }
+}
+.crt-flicker {
+  animation: crt-flicker 6s infinite;
+}
+
+/* ============================================================
+   PIXEL UI PRIMITIVES — hard, offset, non-blurred shadows
+   ============================================================ */
+.pixel-border {
+  border: 4px solid var(--color-crt);
+}
+
+.pixel-shadow {
+  box-shadow: 8px 8px 0 0 var(--color-void), 8px 8px 0 4px var(--color-crt);
+}
+
+.pixel-shadow-purple {
+  box-shadow: 8px 8px 0 0 var(--color-void), 8px 8px 0 4px var(--color-purple-bright);
+}
+
+.pixel-shadow-magenta {
+  box-shadow: 8px 8px 0 0 var(--color-void), 8px 8px 0 4px var(--color-magenta);
+}
+
+.pixel-press:active {
+  transform: translate(4px, 4px);
+}
+
+.text-shadow-pixel {
+  text-shadow: 4px 4px 0 var(--color-purple);
+}
+
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.blink {
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-scroll 18s linear infinite;
+}
